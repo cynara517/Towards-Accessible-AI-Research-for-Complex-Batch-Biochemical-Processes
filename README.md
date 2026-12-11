@@ -1,142 +1,48 @@
+# Toward Accessible AI Research for Complex Batch Biochemical Processes
 
-<div align="center">
-  <h2>Towards Accessible AI Research for Complex Batch Biochemical Processes</h2>
-  <p>A Privacy-Preserving Preprocessing Pipeline, Benchmark Datasets, and Spatiotemporal Kinetic Modeling</p>
-</div>
-<p align="center">
-  <img alt="GitHub" src="https://img.shields.io/badge/Python-3.9%2B-blue?logo=python">
-  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.0+-red?logo=pytorch">
-  <img alt="License" src="https://img.shields.io/badge/License-MIT-lightgrey">
-</p>
----
+Official code and datasets for **[Toward Accessible AI Research for Complex Batch Biochemical Processes](https://doi.org/10.1109/TIM.2026.3655901)**.
 
-## 🌟 Key Contributions
+Shifan Chen, Yinhong Zhou, Peiyan Tu, Leiyu Chen, Qunshan He, Simengxu Qiao, He Zhang, and Xinggao Liu. *IEEE Transactions on Instrumentation and Measurement*, volume 75 (2026), article 2501816, pp. 1–16. Published online on 28 January 2026. [IEEE Xplore](https://ieeexplore.ieee.org/document/11367396/)
 
-### 🔒 Three Major Contributions
-- **Publicly Available Industrial Batch Data**: Dataset publication based on process dynamics temporal segmentation strategies and privacy-preserving techniques, along with mechanistic relationship diagrams.
-- **PPP (Proposed Preprocessing Pipeline)**: A standardized preprocessing framework tailored to the unique characteristics of batch chemical processes.
-- **PPPP (Proposed Privacy-Preserving Pipeline)**: A dataset generation pipeline incorporating advanced privacy protection strategies.
+The **Privacy-Preserving Preprocessing Pipeline (P²P)** prepares industrial batch records for modeling and generates synthetic time series for sharing. **Spatiotemporal Kinetic Interaction Modeling (SKIM)** uses process knowledge to describe relationships between measured variables. Together, the released time series and graph-based analyses support soft sensing, anomaly detection, and process monitoring.
 
----
+## Benchmark datasets
 
-## 🔬 Dataset Overview
-### **Dimensional Definitions**
-- **B**: Number of Batches
-- **T**: Time Steps per Batch
-- **F**: Feature Dimensions
+The [data directory](data/) contains seven zipped CSV files. Four describe antibiotic fermentation. Three additional benchmarks cover steam generation, food processing, and the Tennessee Eastman process. The dimensions below follow the repository's batch × time step × feature convention.
 
-### **Benchmark Dataset Collection**
-<table align="center">
-  <tr>
-    <th>Dataset</th>
-    <th>Dimensions (B×T×F)</th>
-    <th>Industry</th>
-    <th>Production Characteristics</th>
-  </tr>
-  <tr>
-    <td><b>SF</b><br>Steam Flow</td>
-    <td align="center">2×88390×14</td>
-    <td>Energy & Power</td>
-    <td>Dynamic monitoring of steam flow in thermal power plant boilers, including pressure-temperature coupling control.</td>
-  </tr>
-  <tr>
-    <td><b>UF</b><br>Ultra Food</td>
-    <td align="center">3×6979×17</td>
-    <td>Food Processing</td>
-    <td>Multi-stage process data from ultra-processed food production lines (mixing-sterilization-packaging).</td>
-  </tr>
-  <tr>
-    <td><b>EP</b><br>Erythromycin</td>
-    <td align="center">270×100×15</td>
-    <td>Pharmaceuticals</td>
-    <td>Dissolved oxygen-pH-feeding coordination process in erythromycin fermentation tanks.</td>
-  </tr>
-  <tr>
-    <td><b>TE</b><br>Tennessee</td>
-    <td align="center">1×1498×33</td>
-    <td>Chemical Nitration</td>
-    <td>Monitoring of temperature gradients and product concentration in nitration reactors.</td>
-  </tr>
-  <tr>
-    <td colspan="4" align="center"><i>Comparative Study of Penicillin Production Control Modes</i></td>
-  </tr>
-  <tr>
-    <td>PPR</td>
-    <td align="center">30×895×11</td>
-    <td rowspan="3">Pharmaceuticals</td>
-    <td>Formula-driven mode (fixed parameter curves)</td>
-  </tr>
-  <tr>
-    <td>PPO</td>
-    <td align="center">30×965×11</td>
-    <td>Manual control mode (operator expertise adjustments)</td>
-  </tr>
-  <tr>
-    <td>PPAPC</td>
-    <td align="center">30×835×11</td>
-    <td>Advanced process control (real-time Raman spectroscopy feedback)</td>
-  </tr>
-</table>
----
+| Dataset | Process or operating mode | B × T × F |
+| --- | --- | --- |
+| [EP](data/EP.csv.zip) | Erythromycin fermentation | 270 × 100 × 15 |
+| [PPR](data/PPR.csv.zip) | Penicillin production under recipe control | 30 × 895 × 11 |
+| [PPO](data/PPO.csv.zip) | Penicillin production under operator control | 30 × 965 × 11 |
+| [PPAPC](data/PPAPC.csv.zip) | Penicillin production under advanced process control | 30 × 835 × 11 |
+| [SF](data/SF.csv.zip) | Steam generation | 2 × 88390 × 14 |
+| [UF](data/UF.csv.zip) | Food processing | 3 × 6979 × 17 |
+| [TE](data/TE.csv.zip) | Tennessee Eastman process | 1 × 1498 × 33 |
 
-## 🔄 **Proposed Preprocessing Pipeline (PPP)**
-### **Core Innovations**
-- **Intelligent Batch Segmentation**: Fuzzy clustering enables precise segmentation of complex batch processes.
-- **Advanced Data Imputation**: Utilizes long-short term sequence dependencies to handle missing values.
-- **Task-Specific Feature Selection**: Constructs adaptive variable selection methods tailored to deep learning tasks.
-- **Batch-Aware Normalization**: Introduces a specialized normalization approach considering batch length variations.
+## Working with the release
 
-### **Workflow**
-```mermaid
-flowchart TD;
-    A[Raw Time-Series Data] -->|SCFCM Clustering| B;
-    B -->|Missing Data Imputation| C;
-    C -->|MIC Pairwise| C1;
-    C -->|MIC Target| C2;
-    C1 -->|Normalization| D[Structured Data];
-    C2 -->|Normalization| D;
+| Task | Start here |
+| --- | --- |
+| Prepare batch records | [PPP](PPP/) contains batch segmentation (`SCFCM.py`), missing-data imputation, pairwise and target-based variable selection, and normalization. |
+| Generate privacy-preserving time series | [PPPP](PPPP/) contains the [model entry point](PPPP/GANBILSTM_DP.py), [options](PPPP/opt_DP.py), and [trainer](PPPP/trainer_DP.py). |
+| Evaluate privacy and compare generators | [Privacy evaluation](Privicy_Evaluate/), [TimeGAN](TimeGAN/), and [TimeDiff](TimeDiff/). |
+| Evaluate graph structure | [SKIM evaluation](SKIM_Evaluate/) and the [causal learning comparison](Causal_Machine_Learning/MiTCD-main/). |
+| Run downstream analyses | [Soft sensing](Soft_Sensor/), [anomaly detection](Anomaly_Detection/), and [process monitoring](Process_Monitoring/). |
+
+To inspect a dataset, unzip its CSV from `data/`. For privacy-preserving generation, start with the data paths and training settings in `PPPP/opt_DP.py`.
+
+## Citation
+
+```bibtex
+@article{Chen2026TowardAccessibleAI,
+  author  = {Chen, Shifan and Zhou, Yinhong and Tu, Peiyan and Chen, Leiyu and He, Qunshan and Qiao, Simengxu and Zhang, He and Liu, Xinggao},
+  title   = {Toward Accessible {AI} Research for Complex Batch Biochemical Processes},
+  journal = {IEEE Transactions on Instrumentation and Measurement},
+  volume  = {75},
+  pages   = {1--16},
+  eid     = {2501816},
+  year    = {2026},
+  doi     = {10.1109/TIM.2026.3655901}
+}
 ```
-
----
-
-## 🔒 **Proposed Privacy-Preserving Pipeline (PPPP)**
-
-### **Core Innovations**
-- **Bidirectional Temporal Modeling**: Captures device operational state evolution via forward-backward dependencies.
-- **Domain Knowledge Integration**: Embeds physical-chemical constraints in a differentiable format within the loss function.
-- **Optimized Privacy-Utility Tradeoff**: Implements state-of-the-art privacy preservation strategies while maintaining data usability.
-
----
-
-### **Usage Instructions**
-```bash
-opt.py  # Configure core parameters
-
-GANBILSTM.py  # Execute training process
-
-python GANBILSTM.py --mode train
-
-trainer.py  # Manages training execution within GANBILSTM.py
-
-metrics.py  # Automatically computes relevant performance metrics
-
-loader.py  # Loads datasets using get_loader() within GANBILSTM.py and trainer.py
-
-# The model automatically saves the best parameters as best_model.pth
-# Use resume_path to reload parameters and run prediction mode
-
-python GANBILSTM.py --mode predict
-
-# Model results saved in dataname_test_evaluate.txt
-# Predictions stored in predictions.csv
-```
-
-## 🚀 **Quick Deployment**
-```bash
-# Install dependencies (recommended: conda virtual environment)
-conda create -n bcpenv python=3.9
-conda activate bcpenv
-pip install -r requirements.txt
-```
-##
-The official citation format for this framework and dataset will be updated upon the paper's formal publication.

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper below."
+type: software
+title: "P²P and SKIM"
+authors:
+  - name: "P²P and SKIM contributors"
+repository-code: "https://github.com/cynara517/Towards-Accessible-AI-Research-for-Complex-Batch-Biochemical-Processes"
+preferred-citation:
+  type: article
+  title: "Toward Accessible AI Research for Complex Batch Biochemical Processes"
+  authors:
+    - family-names: "Chen"
+      given-names: "Shifan"
+    - family-names: "Zhou"
+      given-names: "Yinhong"
+    - family-names: "Tu"
+      given-names: "Peiyan"
+    - family-names: "Chen"
+      given-names: "Leiyu"
+    - family-names: "He"
+      given-names: "Qunshan"
+    - family-names: "Qiao"
+      given-names: "Simengxu"
+    - family-names: "Zhang"
+      given-names: "He"
+    - family-names: "Liu"
+      given-names: "Xinggao"
+  journal: "IEEE Transactions on Instrumentation and Measurement"
+  volume: 75
+  year: 2026
+  start: 1
+  end: 16
+  notes: "Article 2501816."
+  doi: "10.1109/TIM.2026.3655901"
+  url: "https://doi.org/10.1109/TIM.2026.3655901"
