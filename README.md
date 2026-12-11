@@ -2,7 +2,7 @@
 
 Official code and datasets for **[Toward Accessible AI Research for Complex Batch Biochemical Processes](https://doi.org/10.1109/TIM.2026.3655901)**.
 
-Shifan Chen, Yinhong Zhou, Peiyan Tu, Leiyu Chen, Qunshan He, Simengxu Qiao, He Zhang, and Xinggao Liu. *IEEE Transactions on Instrumentation and Measurement*, volume 75 (2026), article 2501816, pp. 1–16. Published online on 28 January 2026. [IEEE Xplore](https://ieeexplore.ieee.org/document/11367396/)
+*IEEE Transactions on Instrumentation and Measurement*, volume 75 (2026), article 2501816, pp. 1–16. Published online on 28 January 2026. [IEEE Xplore](https://ieeexplore.ieee.org/document/11367396/)
 
 The **Privacy-Preserving Preprocessing Pipeline (P²P)** prepares industrial batch records for modeling and generates synthetic time series for sharing. **Spatiotemporal Kinetic Interaction Modeling (SKIM)** uses process knowledge to describe relationships between measured variables. Together, the released time series and graph-based analyses support soft sensing, anomaly detection, and process monitoring.
 
